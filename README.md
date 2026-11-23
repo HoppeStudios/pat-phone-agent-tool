@@ -1,3 +1,13 @@
+# Pat for Codex with Czech support
+
+This is a locally modified fork of [Pat by azizdaurov](https://github.com/azizdaurov/pat-phone-agent-tool), based on commit `1340f9e9a1cbbb8fba5329a030fa2d74aab21509`. It is not an official Oasis Team or OpenAI product.
+
+**This fork uses Codex CLI and your existing ChatGPT login instead of Claude Code. It adds Czech recognition, Czech speech, call prompts and language controls.**
+
+Read [CODEX_CZECH.md](CODEX_CZECH.md) for this fork's setup, verification and limitations. The original introduction below describes upstream behavior and has not been rewritten as a statement of this fork's behavior.
+
+---
+
 <p align="center">
   <img src="docs/banner.jpg" alt="Pat: an octopus tentacle holding a vintage telephone handset" width="100%">
 </p>
