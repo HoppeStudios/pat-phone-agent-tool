@@ -15,6 +15,15 @@ from voice_loop import SYSTEM_PROMPTS
 
 
 class Czech(unittest.TestCase):
+    def test_assistant_name_does_not_become_the_human_owner(self):
+        phrase = pat.call_opening("dial", "cs", "PRIVATE_OWNER", "PRIVATE_OWNER", "codex assistant")
+        self.assertIn("jsem codex assistant", phrase)
+        self.assertIn("umělou inteligencí", phrase)
+        self.assertIn("může hovor poslouchat", phrase)
+        self.assertNotIn("PRIVATE_OWNER", phrase)
+        self.assertEqual(pat.call_opening("dial", "en", "Alex", "Alex"),
+                         pat.OPENINGS["dial"]["en"].format(owner="Alex", owner_ru="Alex"))
+
     def test_bargein_interrupts_codex_generation(self):
         from tests.test_supervision import FakeBrain, conversation
         brain = FakeBrain()

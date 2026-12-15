@@ -20,9 +20,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Czech model download or verification failed.' 
 & $codex.Source mcp add pat-phone --env PYTHONUTF8=1 -- $python (Join-Path $root 'phone_mcp.py')
 if ($LASTEXITCODE -ne 0) { throw 'Codex MCP registration failed.' }
 if ($ConfigurePhone) {
-    Write-Host 'Full phone setup can install audio drivers, enable Developer Mode, change audio routing, and disable Phone Link startup.'
-    & (Join-Path $root 'setup.ps1') -Startup Keep
-    if ($LASTEXITCODE -ne 0) { throw 'Phone setup failed or needs attention.' }
+    Write-Host 'Phone setup requires machine-wide Developer Mode and mobile-device access for this Windows user.'
+    & (Join-Path $root 'scripts\Install-PhoneHelper.ps1') -EnableDeveloperMode -EnableMobileAccess
+    Write-Host 'Check the audio requirements in docs/INSTALLATION.md, then finish the profile and Bluetooth pairing.'
 } else {
     Write-Host 'Codex and Czech software setup finished. No phone, audio-driver, pairing or startup settings were changed.'
     Write-Host "Finish the name and terms setup by running: $root\.venv\Scripts\pythonw.exe $root\note.py"

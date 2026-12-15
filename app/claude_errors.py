@@ -1,4 +1,4 @@
-"""Codex Code's own error text, said in words a new user can act on.
+"""Codex's own error text, said in words a new user can act on.
 
 Only errors Pat marked as Codex's (they start with STARTING) are changed, so a Bluetooth or audio problem that happens
 to say "authentication" or "network" keeps its own words."""
@@ -10,7 +10,7 @@ LIMIT = "Your Codex plan's limit is used up for now, so Codex can't answer calls
 OFFLINE = "Codex can't be reached. Check the internet connection, then try again."
 BUSY = "Codex is overloaded right now. Try again in a minute."
 
-# What Codex Code says in each case, matched without regard to case.
+# What Codex says in each case, matched without regard to case.
 PATTERNS = (
     (LOGIN, r"/login|not logged in|invalid api key|oauth token|token has expired|authenticat|\b401\b"),
     (LIMIT, r"usage limit|limit reached|hit your limit|rate.limit|\b429\b|out of credits|credit balance"),
